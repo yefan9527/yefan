@@ -1,0 +1,53 @@
+name: pages
+
+# Builds ImageDiet and CSV Cleanroom and publishes them to the gh-pages branch:
+#   https://yefan9527.github.io/yefan/               landing page
+#   https://yefan9527.github.io/yefan/imagediet/     ImageDiet
+#   https://yefan9527.github.io/yefan/csv-cleanroom/ CSV Cleanroom
+on:
+  push:
+    branches: [main]
+    paths:
+      - "imagediet/**"
+      - "csv-cleanroom/**"
+      - "pages/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build ImageDiet
+        working-directory: imagediet
+        run: npm ci && npm run build
+      - name: Build CSV Cleanroom
+        working-directory: csv-cleanroom
+        run: npm ci && npm run build
+      - name: Assemble site
+        run: |
+          rm -rf site && mkdir site
+          cp -r pages/. site/
+          cp -r imagediet/dist site/imagediet
+          cp -r csv-cleanroom/dist site/csv-cleanroom
+          touch site/.nojekyll
+      - name: Publish to gh-pages
+        working-directory: site
+        run: |
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Deploy ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
