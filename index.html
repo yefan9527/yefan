@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yefan9527 · open-source tools</title>
+<meta name="description" content="Small, local-first open-source tools: ImageDiet, CSV Cleanroom and LinkSentry.">
+<style>
+  :root { color-scheme: light dark; --fg:#1b1d21; --muted:#5d6470; --bg:#f6f5f2; --card:#fff; --line:#e3e1dc; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#ecebe8; --muted:#a2a6ad; --bg:#141518; --card:#1c1e22; --line:#2c2f35; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 20px 72px; }
+  h1 { font-size: 1.6rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+  p.lead { color: var(--muted); margin: 0 0 32px; }
+  .card { display:block; text-decoration:none; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:14px; }
+  .card:hover { border-color: var(--muted); }
+  .card h2 { font-size:1.1rem; margin:0 0 4px; }
+  .card p { margin:0; color:var(--muted); }
+  .tag { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); float: right; }
+  footer { margin-top: 36px; color: var(--muted); font-size: 0.9rem; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Local-first open-source tools</h1>
+  <p class="lead">Everything runs in your browser. No accounts, no uploads, no API keys.</p>
+  <a class="card" href="./imagediet/"><span class="tag">web app</span><h2>ImageDiet</h2><p>Compress, resize and convert JPG, PNG and WebP images locally, with EXIF stripped.</p></a>
+  <a class="card" href="./csv-cleanroom/"><span class="tag">web app</span><h2>CSV Cleanroom</h2><p>Dedupe, trim, filter and re-export CSV files, even large ones, without leaving the browser.</p></a>
+  <a class="card" href="https://github.com/yefan9527/yefan/tree/main/linksentry"><span class="tag">python cli</span><h2>LinkSentry</h2><p>Find broken links, missing files and dead heading anchors in Markdown docs.</p></a>
+  <footer>Source: <a href="https://github.com/yefan9527/yefan">github.com/yefan9527/yefan</a> · MIT licensed</footer>
+</main>
+</body>
+</html>
