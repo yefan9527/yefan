@@ -1,0 +1,69 @@
+$ cd examples && linksentry
+README.md
+    25:48  broken   docs/install.md  file not found: docs/install.md
+    26:52  broken   #troubleshooting  no heading or anchor '#troubleshooting'
+    27:61  broken   docs/api.md#authentication  no heading or anchor '#authentication' in docs/api.md
+    28:41  broken   https://httpbin.org/status/404  HTTP 404 Not Found
+    29:40  broken   [changes]  reference link label [changes] has no definition
+
+docs/guide.md
+     33:1  warning  https://linksentry-demo.invalid/page  DNS resolution failed
+
+Checked 24 links in 3 files (6 unique URLs) in 0.59s: 16 ok, 5 broken, 1 warning, 2 ignored
+$ echo $?
+1
+
+$ linksentry --offline
+README.md
+    25:48  broken   docs/install.md  file not found: docs/install.md
+    26:52  broken   #troubleshooting  no heading or anchor '#troubleshooting'
+    27:61  broken   docs/api.md#authentication  no heading or anchor '#authentication' in docs/api.md
+    29:40  broken   [changes]  reference link label [changes] has no definition
+
+Checked 24 links in 3 files (0 unique URLs, offline) in 0.01s: 12 ok, 4 broken, 0 warning, 2 ignored, 6 skipped
+$ echo $?
+1
+
+$ linksentry -v docs/guide.md
+docs/guide.md
+     3:32  ok       ../README.md#getting-started  file and anchor exist
+     7:49  ok       #usage  anchor exists
+    11:53  ok       api.md  file exists
+    14:11  ok       img/logo.svg  file exists
+    20:21  ok       https://example.com/  HTTP 200 OK
+    21:10  ok       https://www.python.org/  HTTP 200 OK
+    25:56  ok       #where-can-i-learn-more-1  anchor exists
+    27:26  ignored  https://internal.example.com/dashboard  matched an ignore rule
+    30:42  ignored  https://legacy-mirror.invalid/files  disabled by comment
+     33:1  warning  https://linksentry-demo.invalid/page  DNS resolution failed
+
+Checked 10 links in 1 file (3 unique URLs) in 0.59s: 7 ok, 0 broken, 1 warning, 2 ignored
+$ echo $?
+0
+
+$ linksentry --github-annotations --offline README.md
+::error file=README.md,line=25,col=48,title=LinkSentry%3A broken link::docs/install.md - file not found: docs/install.md
+::error file=README.md,line=26,col=52,title=LinkSentry%3A broken link::#troubleshooting - no heading or anchor '#troubleshooting'
+::error file=README.md,line=27,col=61,title=LinkSentry%3A broken link::docs/api.md#authentication - no heading or anchor '#authentication' in docs/api.md
+::error file=README.md,line=29,col=40,title=LinkSentry%3A broken link::[changes] - reference link label [changes] has no definition
+README.md
+    25:48  broken   docs/install.md  file not found: docs/install.md
+    26:52  broken   #troubleshooting  no heading or anchor '#troubleshooting'
+    27:61  broken   docs/api.md#authentication  no heading or anchor '#authentication' in docs/api.md
+    29:40  broken   [changes]  reference link label [changes] has no definition
+
+Checked 12 links in 1 file (0 unique URLs, offline) in 0.00s: 6 ok, 4 broken, 0 warning, 2 skipped
+
+$ linksentry --timeout 0
+usage: linksentry [-h] [-V] [--include GLOB] [--exclude GLOB]
+                  [--no-default-excludes] [--root ROOT] [--offline]
+                  [--no-anchors] [--ignore-url REGEX] [--timeout TIMEOUT]
+                  [--retries RETRIES] [--concurrency CONCURRENCY]
+                  [--max-per-host MAX_PER_HOST] [--accept-status CODES]
+                  [-f {text,json}] [-o OUTPUT] [-v] [--color | --no-color]
+                  [--github-annotations] [--fail-on {broken,warning,never}]
+                  [--strict] [-c CONFIG | --no-config]
+                  [paths ...]
+linksentry: error: argument --timeout: must be greater than 0
+$ echo $?
+2

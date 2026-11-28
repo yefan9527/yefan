@@ -1,0 +1,61 @@
+# Example workflow: check Markdown links on every push / pull request,
+# plus a weekly scheduled run to catch link rot in external URLs.
+#
+# Copy this file to .github/workflows/links.yml in the repository you want to check.
+name: Docs links
+
+on:
+  push:
+    branches: [main]
+    paths: ["**/*.md", ".linksentry.toml"]
+  pull_request:
+    paths: ["**/*.md", ".linksentry.toml"]
+  schedule:
+    - cron: "17 3 * * 1" # Mondays 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linksentry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install LinkSentry
+        run: pip install "git+https://github.com/yefan9527/yefan.git#subdirectory=linksentry"
+
+      # Pull requests: fast and deterministic. Local files and anchors fail the build;
+      # external URLs are checked too, but network hiccups (timeouts, DNS, 429, 5xx)
+      # are reported as warnings and do not fail the job.
+      - name: Check links
+        run: |
+          linksentry . \
+            --github-annotations \
+            --format json --output linksentry-report.json
+
+      - name: Upload JSON report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linksentry-report
+          path: linksentry-report.json
+          if-no-files-found: ignore
+
+  # Optional: a stricter weekly job where unreachable links also fail the run.
+  linksentry-strict:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "git+https://github.com/yefan9527/yefan.git#subdirectory=linksentry"
+      - run: linksentry . --github-annotations --fail-on warning --retries 3

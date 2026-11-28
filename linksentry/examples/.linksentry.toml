@@ -1,0 +1,6 @@
+# LinkSentry configuration for the example project
+timeout = 10
+retries = 1
+concurrency = 8
+ignore_urls = ["^https?://localhost", "^https://internal\\.example\\.com/"]
+exclude = ["drafts"]
