@@ -1,0 +1,6 @@
+order_id|customer|total|status
+5001|Ada|19.99|paid
+5002|Grace|5.00|refunded
+5003|Alan|120.00|paid
+5004|Grace|5.00|refunded
+5005|Edsger||pending

@@ -1,0 +1,50 @@
+name: csv-cleanroom
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "csv-cleanroom/**"
+      - ".github/workflows/csv-cleanroom.yml"
+  pull_request:
+    paths:
+      - "csv-cleanroom/**"
+      - ".github/workflows/csv-cleanroom.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: csv-cleanroom
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: csv-cleanroom/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm run test:unit
+      - name: Build
+        run: npm run build
+      - name: End-to-end tests
+        run: npm run test:e2e
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: csv-cleanroom-playwright-report
+          path: |
+            csv-cleanroom/playwright-report
+            csv-cleanroom/test-results
+          retention-days: 7

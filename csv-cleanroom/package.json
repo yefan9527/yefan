@@ -1,0 +1,61 @@
+{
+  "name": "csv-cleanroom",
+  "version": "1.0.0",
+  "private": true,
+  "description": "In-browser, local-only CSV cleaning workbench: dedupe, blank rows/columns, header cleanup, trim, filter, sort, delete rules, export. Nothing is uploaded.",
+  "license": "MIT",
+  "author": "yefan9527",
+  "homepage": "https://yefan9527.github.io/yefan/csv-cleanroom/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yefan9527/yefan.git",
+    "directory": "csv-cleanroom"
+  },
+  "bugs": {
+    "url": "https://github.com/yefan9527/yefan/issues"
+  },
+  "keywords": [
+    "csv",
+    "data-cleaning",
+    "deduplicate",
+    "web-worker",
+    "privacy",
+    "gbk",
+    "encoding",
+    "react",
+    "vite"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "node scripts/serve-subpath.mjs --port 47317",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "e2e:install": "playwright install chromium",
+    "screenshots": "UPDATE_SCREENSHOTS=1 playwright test tests/e2e/screenshots.spec.ts",
+    "ci": "npm run typecheck && npm run test:unit && npm run build && npm run test:e2e"
+  },
+  "dependencies": {
+    "@tanstack/react-virtual": "^3.14.28",
+    "papaparse": "^5.7.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "@types/papaparse": "^5.5.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

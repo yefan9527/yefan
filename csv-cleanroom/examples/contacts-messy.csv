@@ -1,0 +1,17 @@
+ Customer ID ,Full   Name,Email,  Email ,Signup Date,Plan,Monthly Spend,,Notes
+1001,  Ada Lovelace ,ada@example.com,ADA@EXAMPLE.COM,2026-01-04,Pro,49.00,,
+1002,Grace Hopper,grace@example.com,grace@example.com,2026-02-11,Team,  120.50,,"Prefers email, not phone"
+1001,  Ada Lovelace ,ada@example.com,ADA@EXAMPLE.COM,2026-01-04,Pro,49.00,,
+,,,,,,,,
+1003,Alan Turing,alan@example.com,alan@example.com,2026-03-01,Free,0,,
+1004,Katherine Johnson ,katherine@example.com,katherine@example.com,2026-03-15,Pro,49.00,,"Multi-line
+note"
+
+1005,Margaret Hamilton,margaret@example.com,margaret@example.com,2026-04-20,Team,"1,250.00",,
+1002,grace hopper,GRACE@example.com ,grace@example.com,2026-02-11,Team,120.50,,"Prefers email, not phone"
+1006,Edsger Dijkstra,edsger@example,edsger@example,2026-05-02,Free,0,,test account
+1007,Barbara Liskov,barbara@example.com,barbara@example.com,2026-05-30,Pro,49.00,,
+   ,   ,  ,,,,,,
+1008,Donald Knuth,don@example.com,don@example.com,2026-06-12,Team,99.5,,
+1009,Frances Allen,frances@example.com,frances@example.com,2026-07-08,Pro,1e2,,
+1010,Test User,test@example.com,test@example.com,2026-07-09,Free,0,,TEST - delete me

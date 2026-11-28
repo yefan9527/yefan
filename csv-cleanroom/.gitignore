@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+*.log
+.DS_Store
+.vite/
+*.tsbuildinfo
+# large generated test files
+large-sample.csv
+*.large.csv
