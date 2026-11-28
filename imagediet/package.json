@@ -1,0 +1,50 @@
+{
+  "name": "imagediet",
+  "version": "1.0.0",
+  "description": "100% local, in-browser image compressor and format converter (JPEG / PNG / WebP). Nothing is uploaded.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "yefan9527",
+  "homepage": "https://yefan9527.github.io/yefan/imagediet/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yefan9527/yefan.git",
+    "directory": "imagediet"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "npm run build && playwright test --project=e2e",
+    "fixtures": "node scripts/generate-fixtures.mjs",
+    "screenshots": "npm run build && playwright test --project=screenshots",
+    "e2e:install": "playwright install --with-deps chromium"
+  },
+  "dependencies": {
+    "@jsquash/jpeg": "^1.6.0",
+    "@jsquash/oxipng": "^2.3.0",
+    "@jsquash/webp": "^1.5.0",
+    "fflate": "^0.8.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "wasm-feature-detect": "^1.10.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "sharp": "^0.35.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

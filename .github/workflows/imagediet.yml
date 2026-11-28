@@ -1,0 +1,50 @@
+name: imagediet
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "imagediet/**"
+      - ".github/workflows/imagediet.yml"
+  pull_request:
+    paths:
+      - "imagediet/**"
+      - ".github/workflows/imagediet.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: imagediet
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: imagediet/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: End-to-end tests (builds and serves dist/ at /yefan/imagediet/)
+        run: npm run test:e2e
+        env:
+          CI: "1"
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: imagediet-playwright-report
+          path: |
+            imagediet/playwright-report
+            imagediet/test-results
+          retention-days: 7
